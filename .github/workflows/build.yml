@@ -12,8 +12,10 @@ jobs:
 
       - name: Unzip any zips
         run: |
-          find . -name "*.zip" -not -path "./.git/*" | while read z; do
-            unzip -o "$z" -d "./unzipped/$(basename "$z" .zip)"
+          mkdir -p unzipped
+          find . -name "*.zip" -not -path "./.git/*" -not -path "./unzipped/*" | while read z; do
+            mkdir -p "unzipped/$(basename "$z" .zip)"
+            unzip -o "$z" -d "unzipped/$(basename "$z" .zip)"
           done
 
       - name: Set up Java 25
